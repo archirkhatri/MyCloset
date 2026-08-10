@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-on-surface font-body;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Glass navigation effect */
+  .glass-nav {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(250, 249, 249, 0.85);
+  }
+
+  /* Soft shadow for cards */
+  .soft-shadow {
+    box-shadow: 0px 4px 20px rgba(31, 31, 31, 0.04);
+  }
+
+  /* Hide scrollbar */
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Material Symbols base style */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+  .icon-filled {
+    font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+
+  /* Status badge styles */
+  .badge-available { @apply bg-surface-container text-on-surface; }
+  .badge-laundry { @apply bg-secondary-container text-on-secondary-container; }
+  .badge-unavailable { @apply bg-surface-container-highest text-on-surface-variant; }
+  .badge-donated { @apply bg-tertiary-container text-on-tertiary-container; }
+  .badge-archived { @apply bg-error-container text-on-error-container; }
+
+  /* Page enter animation */
+  .page-enter {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  /* Active nav link indicator */
+  .nav-active {
+    @apply text-primary font-semibold border-r-2 border-primary bg-surface-container-low;
+  }
+
+  /* Clothing card */
+  .clothing-card {
+    @apply bg-surface-container-lowest rounded-2xl overflow-hidden soft-shadow border border-outline-variant/30 
+           transition-all duration-300 hover:shadow-elevated hover:-translate-y-0.5;
+  }
+
+  /* Upload area */
+  .upload-area {
+    @apply border-2 border-dashed border-outline-variant bg-surface-container-low rounded-xl 
+           flex flex-col items-center justify-center cursor-pointer 
+           transition-all duration-300 hover:border-primary hover:bg-surface-container;
+  }
+
+  /* Form input */
+  .form-input {
+    @apply w-full bg-surface-container-low border border-outline-variant rounded-lg
+           py-3 px-4 text-body-md text-on-surface
+           transition-all duration-200 
+           focus:outline-none focus:border-primary focus:ring-0
+           placeholder:text-on-surface-variant/50;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply bg-primary text-on-primary px-6 py-3 rounded-full 
+           font-body text-subheading-caps uppercase tracking-widest
+           transition-all duration-300 
+           hover:scale-[1.02] hover:shadow-elevated
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply border border-primary text-primary px-6 py-3 rounded-full
+           font-body text-subheading-caps uppercase tracking-widest
+           transition-all duration-300
+           hover:bg-primary hover:text-on-primary
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply text-on-surface-variant px-4 py-2 rounded-lg
+           transition-colors duration-200
+           hover:bg-surface-container hover:text-on-surface;
+  }
+
+  /* Section label */
+  .section-label {
+    @apply text-subheading-caps font-body text-on-surface-variant uppercase tracking-widest;
+  }
+
+  /* Skeleton loading animation */
+  .skeleton {
+    @apply bg-surface-container animate-pulse rounded;
+  }
+}
+
+@layer utilities {
+  /* Scrollbar for filter bars */
+  .scrollbar-thin::-webkit-scrollbar { height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-outline-variant rounded-full; }
+
+  /* Aspect ratio for clothing cards */
+  .aspect-fashion { aspect-ratio: 2/3; }
+  .aspect-outfit { aspect-ratio: 3/4; }
+
+  /* Dark mode overrides — activated by adding 'dark' class to <html> */
+  .dark body {
+    @apply bg-inverse-surface text-inverse-on-surface;
+  }
+}
