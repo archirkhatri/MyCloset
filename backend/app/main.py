@@ -9,8 +9,8 @@ app = FastAPI(
     description="Backend API for My Closet - a web application to manage clothes, wardrobes, and outfits.",
     version="1.0.0",
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
-    docs_url=f"{settings.API_V1_STR}/docs",
-    redoc_url=f"{settings.API_V1_STR}/redoc"
+    docs_url="/docs",
+    redoc_url="/redoc"
 )
 
 # Set all CORS enabled origins for Vite development server connections
