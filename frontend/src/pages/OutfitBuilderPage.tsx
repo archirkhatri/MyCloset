@@ -34,7 +34,7 @@ const metaSchema = z.object({
   name:     z.string().min(1, 'Outfit name is required').max(255),
   occasion: z.string().min(1, 'Occasion is required'),
   notes:    z.string().max(500).optional(),
-  favorite: z.boolean().default(false),
+  favorite: z.boolean(),
 });
 type MetaFormValues = z.infer<typeof metaSchema>;
 
@@ -172,15 +172,20 @@ export default function OutfitBuilderPage() {
   );
 
   const {
-    register,
-    handleSubmit,
-    watch,
-    setValue,
-    formState: { errors },
-  } = useForm<MetaFormValues>({
-    resolver: zodResolver(metaSchema),
-    defaultValues: { favorite: false },
-  });
+  register,
+  handleSubmit,
+  watch,
+  setValue,
+  formState: { errors },
+} = useForm<MetaFormValues>({
+  resolver: zodResolver(metaSchema),
+  defaultValues: {
+    favorite: false,
+    name: '',
+    occasion: '',
+    notes: '',
+  },
+});
 
   const favValue = watch('favorite');
 

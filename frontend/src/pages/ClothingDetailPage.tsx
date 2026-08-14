@@ -15,7 +15,6 @@ import ImageWithFallback from '../components/ui/ImageWithFallback';
 import { Skeleton } from '../components/ui/Skeleton';
 import { formatDate } from '../utils/format';
 import { STATUSES } from '../utils/constants';
-import type { Status } from '../types';
 
 function DetailRow({ label, value }: { label: string; value?: string | null }) {
   if (!value) return null;

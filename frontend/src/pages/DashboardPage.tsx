@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useDashboard } from '../hooks/useDashboard';
 import { useAuth } from '../context/AuthContext';
-import { StatCardSkeleton, ClothingCardSkeleton } from '../components/ui/Skeleton';
+import { StatCardSkeleton } from '../components/ui/Skeleton';
 import ImageWithFallback from '../components/ui/ImageWithFallback';
 import Badge from '../components/ui/Badge';
 import { formatDate } from '../utils/format';

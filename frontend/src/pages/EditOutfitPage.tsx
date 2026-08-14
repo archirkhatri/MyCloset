@@ -17,7 +17,7 @@ const schema = z.object({
   name:     z.string().min(1, 'Name is required').max(255),
   occasion: z.string().min(1, 'Occasion is required'),
   notes:    z.string().max(500).optional(),
-  favorite: z.boolean().default(false),
+  favorite: z.boolean(),
 });
 type FormValues = z.infer<typeof schema>;
 

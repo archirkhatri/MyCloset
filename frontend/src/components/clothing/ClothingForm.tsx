@@ -3,7 +3,6 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import clsx from 'clsx';
-import type { Clothing, ClothingCreate } from '../../types';
 import {
   CATEGORIES,
   SUBCATEGORIES,
@@ -18,7 +17,6 @@ import {
 } from '../../utils/constants';
 import { useImageUpload } from '../../hooks/useImageUpload';
 import Button from '../ui/Button';
-import Select from '../ui/Select';
 import Input from '../ui/Input';
 import Textarea from '../ui/Textarea';
 import ImageWithFallback from '../ui/ImageWithFallback';
@@ -39,8 +37,8 @@ const schema = z.object({
   season:          z.string().min(1, 'Season is required'),
   occasion:        z.string().min(1, 'Occasion is required'),
   purchase_date:   z.string().optional(),
-  favorite:        z.boolean().default(false),
-  status:          z.string().default('Available'),
+  favorite:        z.boolean(),
+  status:          z.string(),
 });
 
 export type ClothingFormValues = z.infer<typeof schema>;
